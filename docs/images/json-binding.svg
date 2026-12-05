@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-label="JSON model binding in @ui5-vue/core" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+  <title>JSON model binding in @ui5-vue/core</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b7b"/></marker>
+    <filter id="s" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#1b2a3a" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="880" height="300" rx="16" fill="#f7f9fb"/>
+  <text x="32" y="42" font-size="20" font-weight="700" fill="#35495e">Two-way binding with the JSON model</text>
+  <g filter="url(#s)"><rect x="32" y="78" width="250" height="104" rx="12" fill="#fff" stroke="#8a63d2" stroke-width="2.5"/></g>
+  <rect x="32" y="90" width="5" height="80" rx="2.5" fill="#8a63d2"/>
+  <text x="50" y="107" font-size="16" font-weight="700" fill="#35495e">createJsonModel()</text><rect x="170" y="68" width="98" height="20" rx="10" fill="#8a63d2"/><text x="219" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">this package</text>
+  <text x="50" y="130" font-size="13" fill="#5b6b7b">{ Products: [ ... ] }</text><text x="50" y="148" font-size="13" fill="#5b6b7b">setProperty / getProperty</text><text x="50" y="166" font-size="13" fill="#5b6b7b">contexts: /Products/0</text>
+  <g filter="url(#s)"><rect x="330" y="78" width="220" height="104" rx="12" fill="#fff" stroke="#c9d3dd" stroke-width="1.2"/></g>
+  <rect x="330" y="90" width="5" height="80" rx="2.5" fill="#0a6ed1"/>
+  <text x="348" y="107" font-size="16" font-weight="700" fill="#35495e">Property binding</text>
+  <text x="348" y="130" font-size="13" fill="#5b6b7b">mode: TwoWay | OneWay</text><text x="348" y="148" font-size="13" fill="#5b6b7b">type: Integer, Date, ...</text><text x="348" y="166" font-size="13" fill="#5b6b7b">formatter (display only)</text>
+  <g filter="url(#s)"><rect x="598" y="78" width="250" height="104" rx="12" fill="#fff" stroke="#c9d3dd" stroke-width="1.2"/></g>
+  <rect x="598" y="90" width="5" height="80" rx="2.5" fill="#42b883"/>
+  <text x="616" y="107" font-size="16" font-weight="700" fill="#35495e">Vue ref in a control</text>
+  <text x="616" y="130" font-size="13" fill="#5b6b7b">useJsonProperty()</text><text x="616" y="148" font-size="13" fill="#5b6b7b">v-model on Ui5Input</text><text x="616" y="166" font-size="13" fill="#5b6b7b">reactive, typed</text>
+  <path d="M282 118L328 118" stroke="#5b6b7b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <path d="M328 146L284 146" stroke="#5b6b7b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <path d="M550 118L596 118" stroke="#5b6b7b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <path d="M596 146L552 146" stroke="#5b6b7b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+  <rect x="32" y="212" width="264" height="50" rx="10" fill="#fff" stroke="#c9d3dd"/>
+  <circle cx="52" cy="237" r="5" fill="#8a63d2"/>
+  <text x="66" y="233" font-size="13.5" font-weight="700" fill="#35495e">Locale</text>
+  <text x="66" y="251" font-size="12" fill="#5b6b7b">language, RTL, CLDR date data</text>
+  <rect x="308" y="212" width="264" height="50" rx="10" fill="#fff" stroke="#c9d3dd"/>
+  <circle cx="328" cy="237" r="5" fill="#8a63d2"/>
+  <text x="342" y="233" font-size="13.5" font-weight="700" fill="#35495e">Message bundles</text>
+  <text x="342" y="251" font-size="12" fill="#5b6b7b">18 languages, English fallback</text>
+  <rect x="584" y="212" width="264" height="50" rx="10" fill="#fff" stroke="#c9d3dd"/>
+  <circle cx="604" cy="237" r="5" fill="#8a63d2"/>
+  <text x="618" y="233" font-size="13.5" font-weight="700" fill="#35495e">Simple types</text>
+  <text x="618" y="251" font-size="12" fill="#5b6b7b">String, Integer, Float, Date, Time</text>
+
+</svg>

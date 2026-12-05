@@ -14,10 +14,6 @@ Third-party material
   OpenUI5 files keep their original copyright headers. Modifications are
   described in THIRDPARTY.md.
 
-- Vitesse project template
-  Copyright (c) 2020-PRESENT Anthony Fu.
-  Licensed under the MIT License. See VITESSE-LICENSE.txt.
-
 - Unicode CLDR 48.0.0 data (via OpenUI5)
   Copyright (c) 1991-2026 Unicode, Inc.
   Licensed under the Unicode License v3. See UNICODE-LICENSE.txt.
