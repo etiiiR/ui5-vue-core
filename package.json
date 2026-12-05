@@ -6,13 +6,13 @@
   "description": "Language, message bundle and JSON model layer for Vue 3 components that follow the UI5 control API.",
   "author": "Etienne Roulet",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/etiiiR/ui5-vue-core-oss#readme",
+  "homepage": "https://github.com/etiiiR/ui5-vue-core#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/etiiiR/ui5-vue-core-oss.git"
+    "url": "git+https://github.com/etiiiR/ui5-vue-core.git"
   },
   "bugs": {
-    "url": "https://github.com/etiiiR/ui5-vue-core-oss/issues"
+    "url": "https://github.com/etiiiR/ui5-vue-core/issues"
   },
   "sideEffects": false,
   "exports": {

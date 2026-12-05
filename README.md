@@ -1,6 +1,6 @@
 # @ui5-vue/core
 
-[![CI](https://github.com/etiiiR/ui5-vue-core-oss/actions/workflows/ci.yml/badge.svg)](https://github.com/etiiiR/ui5-vue-core-oss/actions/workflows/ci.yml)
+[![CI](https://github.com/etiiiR/ui5-vue-core/actions/workflows/ci.yml/badge.svg)](https://github.com/etiiiR/ui5-vue-core/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Vue 3.5+](https://img.shields.io/badge/vue-3.5%2B-42b883.svg)](https://vuejs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6.svg)](https://www.typescriptlang.org)
@@ -22,12 +22,12 @@
 The package is not on npm yet. Build it from source (Node.js 22.12+, pnpm 10):
 
 ```sh
-git clone https://github.com/etiiiR/ui5-vue-core-oss.git
-cd ui5-vue-core-oss
+git clone https://github.com/etiiiR/ui5-vue-core.git
+cd ui5-vue-core
 pnpm install --frozen-lockfile && pnpm build && pnpm pack
 
 # in your app
-npm install vue ../ui5-vue-core-oss/ui5-vue-core-0.1.0.tgz
+npm install vue ../ui5-vue-core/ui5-vue-core-0.1.0.tgz
 ```
 
 After the npm release: `npm install @ui5-vue/core vue`.
@@ -91,7 +91,7 @@ Every module is also available as a subpath export, for example `@ui5-vue/core/u
 
 ![How the packages fit together](docs/images/architecture.svg)
 
-[`@ui5-vue/odata`](https://github.com/etiiiR/ui5-vue-odata-oss) builds its OData models on this package, and [`@ui5-vue/components`](https://github.com/etiiiR/ui5-vue-components-oss) uses it for binding and texts. The [component guide](https://github.com/etiiiR/ui5-vue-components-oss/blob/main/docs/guide.md#bind-a-local-json-model) covers the JSON model and its types in depth.
+[`@ui5-vue/odata`](https://github.com/etiiiR/ui5-vue-odata) builds its OData models on this package, and [`@ui5-vue/components`](https://github.com/etiiiR/ui5-vue-components) uses it for binding and texts. The [component guide](https://github.com/etiiiR/ui5-vue-components/blob/main/docs/guide.md#bind-a-local-json-model) covers the JSON model and its types in depth.
 
 ## Development
 
