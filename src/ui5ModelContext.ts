@@ -1,5 +1,5 @@
-import type { ComponentInternalInstance, ComputedRef, InjectionKey } from 'vue'
-import { computed, getCurrentInstance, inject, provide, shallowReactive } from 'vue'
+import type { ComponentInternalInstance, ComputedRef, InjectionKey, ShallowRef } from 'vue'
+import { computed, getCurrentInstance, inject, provide, shallowReactive, shallowRef } from 'vue'
 
 export type Ui5ModelInstance = object
 
@@ -34,35 +34,35 @@ export interface Ui5ModelContext {
   setBindingContext: (context: Ui5ModelBindingContext | null | undefined, modelName?: string) => Ui5ModelContext
 }
 
-interface InternalUi5ModelContext extends Ui5ModelContext {
-  parent?: Ui5ModelContext
-  own: Map<string, Ui5ModelInstance>
-  ownContexts: Map<string, Ui5ModelBindingContext | null>
-}
-
 const ui5ModelsKey: InjectionKey<Ui5ModelContext> = Symbol('ui5-vue-models')
-const contextsByComponent = new WeakMap<ComponentInternalInstance, Ui5ModelContext>()
+const contextsByComponent = new WeakMap<ComponentInternalInstance, ShallowRef<Ui5ModelContext | undefined>>()
+
+function localContext(instance: ComponentInternalInstance) {
+  let context = contextsByComponent.get(instance)
+  if (!context) {
+    context = shallowRef<Ui5ModelContext>()
+    contextsByComponent.set(instance, context)
+  }
+  return context
+}
 
 function normalizeModelName(modelName?: string) {
   return modelName === undefined || modelName === '' || modelName === 'default' ? '' : modelName
 }
 
-function createContext(parent?: Ui5ModelContext): InternalUi5ModelContext {
+function createContext(parent?: Ui5ModelContext): Ui5ModelContext {
   const own = shallowReactive(new Map<string, Ui5ModelInstance>())
   const ownContexts = shallowReactive(new Map<string, Ui5ModelBindingContext | null>())
   const getModel = (modelName?: string) => {
     const name = normalizeModelName(modelName)
-    return own.has(name) ? own.get(name) : parent?.getModel(name)
+    return own.get(name) ?? parent?.getModel(name)
   }
   const hasModel = (modelName?: string) => {
     if (modelName !== undefined)
       return getModel(modelName) !== undefined
     return own.size > 0 || Boolean(parent?.hasModel())
   }
-  const context: InternalUi5ModelContext = {
-    own,
-    ownContexts,
-    parent,
+  const context: Ui5ModelContext = {
     getModel,
     setModel(model, modelName) {
       const name = normalizeModelName(modelName)
@@ -100,13 +100,13 @@ function createContext(parent?: Ui5ModelContext): InternalUi5ModelContext {
 
 function currentOrCreateContext(parentContext?: Ui5ModelContext): Ui5ModelContext {
   const instance = getCurrentInstance()
-  const existing = instance ? contextsByComponent.get(instance) : undefined
-  if (existing)
-    return existing
+  const local = instance ? localContext(instance) : undefined
+  if (local?.value)
+    return local.value
   const context = createContext(parentContext ?? inject(ui5ModelsKey, undefined))
   provide(ui5ModelsKey, context)
-  if (instance)
-    contextsByComponent.set(instance, context)
+  if (local)
+    local.value = context
   return context
 }
 
@@ -127,7 +127,7 @@ export function provideUi5ModelContext(context: Ui5ModelContext): Ui5ModelContex
   if (!instance)
     throw new Error('provideUi5ModelContext() must be called during component setup.')
   provide(ui5ModelsKey, context)
-  contextsByComponent.set(instance, context)
+  localContext(instance).value = context
   return context
 }
 
@@ -139,6 +139,7 @@ export function useUi5ModelContext(parentContext?: Ui5ModelContext): Ui5ModelCon
 /** Return a reactive model reference for use in Vue setup code. */
 export function useUi5Model(modelName?: string): ComputedRef<Ui5ModelInstance | undefined> {
   const instance = getCurrentInstance()
+  const local = instance ? localContext(instance) : undefined
   const inherited = inject(ui5ModelsKey, undefined)
-  return computed(() => (instance ? contextsByComponent.get(instance) : undefined)?.getModel(modelName) ?? inherited?.getModel(modelName))
+  return computed(() => local?.value?.getModel(modelName) ?? inherited?.getModel(modelName))
 }

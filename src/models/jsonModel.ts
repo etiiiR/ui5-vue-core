@@ -365,9 +365,9 @@ export class JsonModel<T extends object = Record<string, unknown>> {
   private readonly root: ShallowRef<T>
   private readonly eventListeners = new Map<string, Set<JsonModelEventListener<T>>>()
   private sequentialImports: Promise<void> = Promise.resolve()
-  private sizeLimit = 100
+  private readonly sizeLimit = shallowRef(100)
   private defaultBindingMode: ResolvedJsonBindingMode = 'TwoWay'
-  private legacySyntax = false
+  private readonly legacySyntax = shallowRef(false)
 
   constructor(data: T = {} as T) {
     this.root = shallowRef(reactive(data) as T)
@@ -562,7 +562,7 @@ export class JsonModel<T extends object = Record<string, unknown>> {
   }
 
   getProperty<Value = unknown>(path: string, context?: Ui5ModelBindingContext): Value | undefined {
-    const resolvedPath = resolvePath(path, context, this.legacySyntax)
+    const resolvedPath = resolvePath(path, context, this.legacySyntax.value)
     if (resolvedPath === undefined)
       return undefined
     const segments = resolvedPath.split('/').filter(Boolean)
@@ -587,12 +587,12 @@ export class JsonModel<T extends object = Record<string, unknown>> {
 
   /** Set deprecated SAP model path handling for context-free relative paths. */
   setLegacySyntax(legacySyntax: boolean): void {
-    this.legacySyntax = legacySyntax
+    this.legacySyntax.value = legacySyntax
   }
 
   /** Return whether deprecated SAP model path handling is enabled. */
   isLegacySyntax(): boolean {
-    return this.legacySyntax
+    return this.legacySyntax.value
   }
 
   /** Set the default before creating bindings; existing bindings keep their resolved mode. */
@@ -610,7 +610,7 @@ export class JsonModel<T extends object = Record<string, unknown>> {
 
   /** Set an existing path; a root path replaces the data object. */
   setProperty(path: string, value: unknown, context?: Ui5ModelBindingContext): boolean {
-    const resolvedPath = resolvePath(path, context, this.legacySyntax)
+    const resolvedPath = resolvePath(path, context, this.legacySyntax.value)
     if (resolvedPath === undefined)
       return false
     const segments = resolvedPath.split('/').filter(Boolean)
@@ -672,13 +672,13 @@ export class JsonModel<T extends object = Record<string, unknown>> {
   }
 
   getSizeLimit(): number {
-    return this.sizeLimit
+    return this.sizeLimit.value
   }
 
   setSizeLimit(sizeLimit: number): this {
     if (!Number.isInteger(sizeLimit) || sizeLimit < 0)
       throw new RangeError('JSON model size limit must be a non-negative integer.')
-    this.sizeLimit = sizeLimit
+    this.sizeLimit.value = sizeLimit
     return this
   }
 
@@ -1162,7 +1162,7 @@ export class JsonListBinding<T extends object = Record<string, unknown>> {
 
       const sorters = this.sorters.value
       if (sorters.length) {
-        entries = [...entries].sort((first, second) => {
+        entries.sort((first, second) => {
           for (const sorter of sorters) {
             const firstValue = readListValue(first.value, sorter.path)
             const secondValue = readListValue(second.value, sorter.path)
